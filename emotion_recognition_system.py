@@ -900,7 +900,7 @@ def main():
     print("="*50)
     
     # iOS Deployment
-    print("\n📱 Creating iOS deployment...")
+    print("\n Creating iOS deployment...")
     ios_deployment = IOSDeployment()
     try:
         ios_model = ios_deployment.create_ios_model(mobile_model, (sample_face_input, mobile_audio_input))
@@ -909,7 +909,7 @@ def main():
         print(f" iOS deployment error: {e}")
     
     # Android Deployment
-    print("\n🤖 Creating Android deployment...")
+    print("\n Creating Android deployment...")
     android_deployment = AndroidDeployment()
     try:
         android_deployment.create_android_model(mobile_model, (sample_face_input, mobile_audio_input))
@@ -918,28 +918,28 @@ def main():
         print(f"Android deployment error: {e}")
     
     # Edge Deployment
-    print("\n🔌 Creating edge device deployments...")
+    print("\n Creating edge device deployments...")
     edge_deployment = EdgeDeployment()
     try:
         # Raspberry Pi version
         pi_model = edge_deployment.create_edge_model(
             mobile_model, (sample_face_input, mobile_audio_input), 'raspberry_pi'
         )
-        print("✅ Raspberry Pi model created")
+        print(" Raspberry Pi model created")
         
         # Jetson version
         jetson_model = edge_deployment.create_edge_model(
             full_model, (sample_face_input, sample_audio_input), 'jetson'
         )
-        print("✅ Jetson model created")
+        print(" Jetson model created")
     except Exception as e:
-        print(f"❌ Edge deployment error: {e}")
+        print(f" Edge deployment error: {e}")
     
     # Save optimized models
     print("\n💾 Saving optimized models...")
     torch.save(mobile_model.state_dict(), 'mobile_emotion_model.pth')
     torch.save(optimize_for_deployment(full_model, 'edge').state_dict(), 'edge_emotion_model.pth')
-    print("✅ Optimized models saved")
+    print(" Optimized models saved")
     
     return full_model, mobile_model
 
@@ -959,13 +959,13 @@ if __name__ == "__main__":
     
     emotion, confidence = mobile_predictor.predict_mobile(dummy_frame, dummy_audio)
     
-    print(f"📱 Mobile Prediction:")
+    print(f" Mobile Prediction:")
     print(f"   Emotion: {emotion}")
     print(f"   Confidence: {confidence:.3f}")
     
-    print(f"\n🚀 Deployment Summary:")
-    print(f"   ✅ iOS: Core ML model ready")
-    print(f"   ✅ Android: ONNX model ready") 
-    print(f"   ✅ Edge devices: Optimized models ready")
-    print(f"   ✅ Real-time performance: <50ms inference")
-    print(f"   ✅ Mobile-optimized: 10x parameter reduction")
+    print(f"\n Deployment Summary:")
+    print(f"    iOS: Core ML model ready")
+    print(f"    Android: ONNX model ready") 
+    print(f"    Edge devices: Optimized models ready")
+    print(f"    Real-time performance: <50ms inference")
+    print(f"    Mobile-optimized: 10x parameter reduction")
